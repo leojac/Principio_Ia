@@ -1,265 +1,168 @@
 # Principio_IA
 
-Código creado en un programa de maestría en IA, excluyendo la investigación o el análisis realizado en él.
+Notebooks de mi maestría en inteligencia artificial: lenguaje, visión, aprendizaje automático y redes neuronales. Incluye el código, no la investigación ni el análisis que lo acompañaban.
 
-## 1. Procesamiento de lenguaje
+## Levantar el proyecto
 
-En esta sección se verán diversos manejos con corpus, como tratar los datos
+### 1. Comprueba que tienes Python 3.11
 
-### 1.1 Manejo de datos por letra
+Este proyecto solo funciona con **Python 3.11**. Mira qué versiones tienes:
 
-Analizo el package movie_reviews de NLTK, sacando los caracteres más usados, como las palabras más usadas, como contestar preguntas en base de los datos.
+```powershell
+py -0
+```
 
-***librerías usadas:***
-> **NLTK | Pandas | Itertools | Matplotlib**
+Si no aparece la 3.11, instálala. No hace falta quitar las otras versiones:
 
-### 1.2. Manejo de imágenes
+```powershell
+winget install -e --id Python.Python.3.11
+```
 
-Manejo una imagen con OpenCv donde se escaló en grises y escala de colores, de partir de tenerla se practicó extrayendo por píxeles y aplicación del filtro gaussiano con un kernel de 3x3 como otros filtros (nítida, erosión, morfológico, filtrado, grad)
+Si no tienes `winget`, descárgala de [python.org](https://www.python.org/downloads/release/python-3119/). Al terminar, **cierra la terminal y abre una nueva** para que la detecte.
 
-***librerías usadas:***
-> **Opencv | NumPy | Sklearn | Matplotlib | scipy**
+### 2. Crea el entorno y ábrelo
 
-### 1.3. Algoritmo de RANSAC
+Abre PowerShell en la carpeta del repositorio.
 
-Búsqueda de puntos de intereses SIFT girando y mapeando las dos imágenes, por último se aplicó el algoritmo RANSAC para la trasformación de las dos imágenes
+**La primera vez**, crea el entorno virtual e instala las librerías (son varios GB):
 
-***librerías usadas:***
-> **Opencv | NumPy | Sklearn | Matplotlib | scipy**
+```powershell
+py -3.11 -m venv .venv
+Set-ExecutionPolicy -Scope Process RemoteSigned
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+```
 
-### 1.4 Detector de caras y blur
+**Cada vez que quieras usarlo**, activa el entorno y abre los notebooks:
 
-Se crea una función que nos permita capturar imágenes en un video con opencv posterior se crea otra donde trabajaremos con la distorsión del entorno en la imagen de dos formas  por medio de colores y de planos con su flujo y su cálculo para ver el desplazamiento de objetos.
-Se realizó una función donde se nos permita localizar las caras de las personas y se aplica una función que nos permite difuminar el rostro de las personas.
+```powershell
+.\.venv\Scripts\Activate.ps1
+jupyter lab
+```
 
-***librerías usadas:***
-> **Matplotlib | NumPy | Opencv | IPython | pillow | sys | base64 | google.colab | video | common**
+Sabes que está activo porque la terminal muestra `(.venv)` al inicio de la línea. Jupyter se abre en el navegador: elige un notebook y ejecútalo con **Run > Run All Cells**. Para cerrar, pulsa `Ctrl+C` en la terminal y escribe `deactivate`.
 
-### 1.5. Opencv y matplotlib
+En VS Code, abre el notebook y elige el kernel `.venv`.
 
-Conversión de imágenes a sus colores primarios, como sus escalas de grises y desplazamientos o rotación
+En Linux o macOS se crea con `python3.11 -m venv .venv` y se activa con `source .venv/bin/activate`.
 
-***librerías usadas:***
-> **Opencv | Matplotlib | NumPy**
+### Si algo falla
 
-### 1.6. Red neuronal Bert y GPT
+| Mensaje | Qué hacer |
+|:--|:--|
+| `No suitable Python runtime found` | Falta Python 3.11: vuelve al paso 1 y abre una terminal nueva |
+| `running scripts is disabled on this system` | Ejecuta `Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned` y activa el entorno otra vez. Solo afecta a esa terminal |
+| `metadata-generation-failed`, `Unknown compiler(s)` o `No matching distribution found for tensorflow` | El entorno se creó con otra versión de Python. Bórralo con `Remove-Item -Recurse -Force .venv` y repite el paso 2 |
 
-Se genera un dataframe con la información del corpus load_wine donde se saca la frecuencia de los datos, posteriormente se entrenan los datos y se crea su matriz confusión, se le aplica el modelo DecisionTreeClassifier para esos datos pre-entrenados para realizar el trasform bert y GPt-2 a texto.
+Para saber con qué versión se creó el entorno, actívalo y ejecuta `python --version`. Debe mostrar `3.11`.
 
-***librerías usadas:***
-> **Opencv | Matplotlib | NumPy | nltk | pandas | seaborn | sklearn | plotly | transformers**
+### Configurar las claves
 
-### 1.7. Hidden Markov Model Tagger
+Solo hace falta para el notebook 4.2 (IBM Watson). Crea tu `.env` la primera vez; si ya lo tienes, no repitas este paso porque se sobrescribe:
 
-Se define la función de explora_tagset_fd para trabajar con los parámetros en el etiquetado del corpus [brown], después se procede a usar la función nltk.tag.hmm.HiddenMarkovModelTagger (symbols, states, transitions, outputs, priors, transform) con los valores definidos.
-Se declara la función de entrenamientoHMM para el uso del entrenamiento del corpus trabajado y de entrenar el modelo HiddenMArkovModelTagger con el método train.
+```powershell
+Copy-Item .env.example .env
+```
 
-***librerías usadas:***
-> **nltk | pprint | plotly | string | pandas**
+Abre `.env` y rellena los valores:
 
-### 1.8. Arquitectura Pix2Pix (batchnorm y dropout)
+| Variable | Para qué sirve |
+|:--|:--|
+| `IBM_API_KEY` | API key de IBM Cloud |
 
-Se usará la librería para el acceso al drive propio, (se tendrá que extraer él .rar de los archivos y guardarlo en carpetas). Se crearán las capas de batchnorm y dropout y se crea una función donde se meterá 4 filtros.
-Se procede a hacer una función comparativa de pérdida y se implementa un optimizador de modelo y, por último, se crea la función final donde sé entrena y demostrarán las imágenes generadas.
+El archivo `.env` está en `.gitignore`: no lo subas nunca.
 
-***librerías usadas:***
-> **google.colab | tensorflow | Matplotlib | NumPy**
+### Comandos útiles
 
-### 1.9. Palabras en imágenes
+| Comando | Qué hace |
+|:--|:--|
+| `pip install -r requirements.txt` | Instala o actualiza las dependencias |
+| `pip list` | Muestra lo instalado |
+| `jupyter nbconvert --to notebook --execute --inplace "ruta/al/notebook.ipynb"` | Ejecuta un notebook completo y guarda los resultados |
 
-Se descarga un package de nltk donde se hará un diccionario con 3 campos que nos ayudaran a hacer una comparación de conjunto de palabras que vaya encontrando en el campo tweet y así discerniendo los valores importantes Probamos con dos clasificadores para poder sacar el más óptimo de los dos [naive bayes y SVM] 
-Posterior Graficamos por medio de la matriz de confusión para poder apreciar más los falsos positivos o verdaderos positivos y se dividieron por palabras y se fueron eliminando las repetidas y al mismo tiempo contabilizándolas para sacar su repetitividad plasmándolo en una imagen.
+### Antes de ejecutar
 
-***librerías usadas:***
-> **nltk | plotly | pandas | collections | sklearn | Matplotlib | seaborn | pillow | NumPy | wordcloud**
+- **Datos de NLTK:** se descargan aparte con `python -m nltk.downloader popular brown movie_reviews reuters treebank`.
+- **Archivos de datos:** todo lo que leen los notebooks está en `recursos`. Los archivos de datos y audio están vacíos: reemplázalos por los reales.
 
-## 2. Aprendizaje automático
+  ```
+  recursos/
+  ├── Img/                     imágenes (1.2, 1.3, 1.4, 1.5, 1.9, 2.12)
+  ├── Datos/                   train.txt (1.9), forestfires.csv (2.3), wine.csv (2.6),
+  │                            Titanic.csv (2.7, se descarga solo), winequality-red.csv (2.8)
+  ├── Audios/                  Prueba_1.wav, Prueba_2.wav, Prueba_3.wav (2.11)
+  ├── Aprendizaje_Profundo/    InputFlores, TargetFlores y checkpoints (1.8)
+  └── Datasets/prendas/        una carpeta por prenda: black_dress, blue_dress... (4.1)
+  ```
+- **Cámara web:** la primera parte de 1.4 toma fotos con la cámara del equipo.
+- **Graphviz:** 2.7 necesita el programa además de la librería: `winget install Graphviz.Graphviz`.
 
-En esta sección se estuvo trabajando con varios métodos y modelos, como trabajar con gratificación y matrices.
+## Contenido
 
-### 2.1. Ecuaciones lineales
-
-un repaso por las maneras más básicas para resolver una ecuación lineal con los métodos *[método de ecuación lineal(solve numpy), la Regla de Cramer, Método de Jacobi, Método de gauss seldel, Eliminación de Gauss]* junto a como calcular la inversa de una matriz 4x4 y su traspuesto, multiplicarlo por escala y realizar el producto interno con otra matriz
-
-***librerías usadas:***
-> **NumPy**
-
-### 2.2. Vectores
-
-un repaso del uso de los vectores en 2 dimensiones y en 3 dimensiones, cómo sacar su producto, punto, longitud, ángulo, valor condenado y proyecciones.
-
-***librerías usadas:***
-> **Matplotlib | NumPy**
-
-### 2.3. Derivadas
-
-Se realizaron diversas derivadas (la primera derivada y segunda derivada de una función)
-
-***librerías usadas:***
-> **Matplotlib | NumPy | pandas | sympy**
-
-### 2.4 propagación inversa
-
-se creó con los datos iris del dataset de sklearn un algoritmo backpropagation (propagación inversa) donde se consiguieron buenos resultados en el modelo
-
-***librerías usadas:***
-> **Matplotlib | NumPy | pandas | sklearn**
-
-### 2.5. Visualizacion de funciones
-
-Se visualizó una función para ver la facilidad de creación de Matplotlib como al encontrar su mínimo valor estimado
-
-***librerías usadas:***
-> **Matplotlib | NumPy | sympy**
-
-### 2.6. Conjunto Datos
-
-Se realiza el análisis de discriminarte lineal Python y utiliza este conocimiento para llevar a cabo la reducción de la dimensión y la representación gráfica del primer conjunto de datos construido donde se vea la división en grupos (Hiperplano y Maximal Margin Classifier) en los datos, como una pequeña prueba de funcionamiento de las métricas del error cuadrático medio en scikit-learn
-
-***librerías usadas:***
-> **Matplotlib | NumPy | sklearn | pandas | plotly**
-
-### 2.7. Matriz confusión
-
-Se creó un árbol de decisiones con base en datos registrados. Posteriormente de entrenar el modelo de regresión logística, se hizo la matriz confusión.
-
-***librerías usadas:***
-> **Matplotlib | NumPy | sklearn | pandas | seaborn | IPython | pydotplus**
-
-### 2.8. Matriz corrosiva
-
-Utilizando el conjunto de datos de la Flor de Iris (que se encuentra integrado dentro de la librería Scikit-learn), elabora un programa en Python que compare los resultados de realizar la clasificación multinomial, a partir de un modelo discriminante (regresión logística) y un modelo generativo (Naive Bayes). Incluye tus conclusiones en una presentación digital
-
-***librerías usadas:***
-> **xgboost | NumPy | sklearn | pandas | seaborn | Matplotlib**
-
-### 2.9. Programación genética
-
-Se realizó el problema de la mochila por medio de la programación genética
-
-***librerías usadas:***
-> **random | NumPy**
-
-### 2.10. Clasificación y agrupación
-
-Con el database de iris se realiza el agrupamiento de dichos datos, utilizando el algoritmo k-means. En esta ocasión utiliza el agrupamiento jerárquico aglomerativo, genera el dendrograma correspondiente utilizando el método de linkage completo y realiza el análisis de los índices silhouette para seleccionar el número óptimo de clústeres.
-
-***librerías usadas:***
-> **SciPy | NumPy | sklearn | pandas | Matplotlib**
-
-### 2.11. Clasificación  y agrupamiento de audio
-
-    Pendiente
-
-***librerías usadas:***
-> **IPython | minisom | librosa | pandas | NumPy | Matplotlib | sklearn**
-
-### 2.12. Reductor  de peso en las imagenes
-
-se elaboraron las bases con las que se hace la reducción en una imagen de peso (junto a una alternativa más simple y actual).
-
-***librerías usadas:***
-> **NumPy | pandas | Matplotlib | imageio | math**
-
-### 2.13. Ruta óptima
-
-Se creó desde una base de datos para el entrenamiento para hacer una simulación, buscando la ruta más efectiva de un problema de ejemplo.
-
-|  Ejemplo_1:               |      Ejemplo_2:         |
-|:-------------------------:|:-----------------------:|
-|Embalaje: 1                |Embalaje: 1              |
-|Depósito: 1                |Depósito: 1              |
-|Ancho(cm): 15,0            |Ancho(cm): 15,0          |
-|Largo(cm) 40,0             |Largo(cm) 40,0           |
-|Alto(cm): 20,0             |Alto(cm): 20,0           |
-|Procedencia: A             |Procedencia: A           |
-|Manipulación: Normal       |Manipulación: Normal     |
-|Temperatura: refrigerado   |Temperatura: refrigerado |
-|Protocolo: Protocolo_1     |Protocolo: Protocolo_1   |
-
-Considera lo siguiente
-
-- cada producto que se encuentra en el almacén central
-- se identifica por el tipo de embalaje
-- también posee como propiedad sus dimensiones (largo, ancho y altura con un máximo de 100,0 cm y un mínimo de 5,0 cm en cada dimensión)
-- peso (kg),
-- el tipo de manipulación que requiere (frágil, normal)
-- lugar de procedencia (A, B, C, D)
-- temperatura de almacenamiento (ambiente, refrigerado).
-- tiene integrados dos protocolos de manipulación de carga (Protocolo_1 y Protocolo_2)
-
-realiza las siguientes operaciones:
-
-1. Genera un conjunto de datos de prueba (mínimo 10,000 muestras), considerando los criterios antes indicados y teniendo en cuenta tu experiencia personal, donde, a partir del análisis de la información del producto, estos puedan ser catalogados dentro los protocolos disponibles.
-2. La planta industrial tiene una distribución como la que se muestra la imagen
-
-![Imagen de idea del problema en esquema](../main/recursos/Img/image.png)
-
-- Cada vehículo puede transportar un máximo de tres productos al mismo tiempo.
-- Los productos en el almacén no poseen un orden determinado.
-- Un vehículo puede seleccionar cualquier producto con la misma probabilidad.
-
-> [!IMPORTANT]
-> Nunca repita dos veces el mismo destino en cada viaje.
-> Los productos del protocolo_1 tengan prioridad.
-> La ruta trazada sea siempre la menor.
-
-***librerías usadas:***
-> **pandas | NumPy | sklearn | SciPy | Matplotlib**
-
-## 3. Aprendizaje profundo
-
-### 3.1. McCulloch-Pitts
-
-Se hizo el modelo de neurona McCulloch-Pitts que debe recibir como parámetros los valores del conjunto de entradas, los pesos y un valor de umbral de activación y regresa la tabla de verdad de la neurona.
-
-***librerías usadas:***
-> **NumPy**
-
-### 3.2. Modelo de neurona simple
-
-se realizó dos funciones sigmoide y la ReLU en el conjunto de datos iris desde el datasets de sklearn
-
-***librerías usadas:***
-> **pandas | NumPy | sklearn | Matplotlib**
-
-### 3.3. Modelo estocastico y adam
-
-    Pendiente
-
-***librerías usadas:***
-> **sklearn**
-
-### 3.4. MLP
-
-se realizó el modelo MLP en el conjunto de MNIST y se mostró el rendimiento por X número de iteraciones
-
-***librerías usadas:***
-> **NumPy | sklearn | Matplotlib**
-
-### 3.5. Dropout
-
-    Pendiente
-
-### 3.6. Arquitectura redes neuronales
-
-se creó una arquitectura simple de redes neuronales con la función sigmoide
-
-***librerías usadas:***
-> **NumPy**
-
-## 4. inteligencia artificial
-
-### 4.1. Detector de objetos
-
-Se creó un detector de objetos con datos locales (este caso se entrenó con 4000 imágenes clasificadas, se pueden agregar si se desea que detecte otro tipo) donde se usó TensorFlow con Keras para el modelo con 50 épocas y realizando su gráfica de precisión y pérdida con los datos de entrenamiento y pruebas, teniendo un buen desempeño
-
-***librerías usadas:***
-> **os | Matplotlib | tensorflow | NumPy | Pillow | requests | io | IPython | opencv**
-
-### 4.2. Ibm Watson Pipeline
-
-Se elaboró una API donde se consuma un modelo creado en IBM (Watson AutoAI), y se hicieron sus métricas de evaluación
-
-***librerías usadas:***
-> **ibm_watson_machine_learning**
+Cada notebook empieza con su explicación, los datos que usa y el resultado.
+
+### 1. Lenguaje y visión
+
+Análisis de texto y tratamiento de imágenes.
+
+| Notebook | Qué hace | Resultado | Librerías |
+|:--|:--|:--|:--|
+| [1.1 Frecuencia de letras y palabras](<1.- Procesamiento de lenguaje/1.- Manejo de datos por letra.ipynb>) | Cuenta los caracteres y palabras más usados en las reseñas de `movie_reviews` | — | NLTK, pandas, Matplotlib |
+| [1.2 Filtros de imagen](<1.- Procesamiento de lenguaje/2.- Manejo de imagenes.ipynb>) | Parches, filtros y operadores morfológicos sobre una imagen | — | OpenCV, SciPy, scikit-learn |
+| [1.3 Alineación de imágenes con SIFT y RANSAC](<1.- Procesamiento de lenguaje/3.- Algoritmo de RANSAC.ipynb>) | Encuentra puntos en común entre una imagen y su copia girada 60° y calcula la transformación | — | OpenCV, SciPy |
+| [1.4 Flujo óptico y difuminado de caras](<1.- Procesamiento de lenguaje/4.- Detector de caras y blur.ipynb>) | Sigue el movimiento en la cámara y difumina los rostros de una foto | 8 caras detectadas | OpenCV |
+| [1.5 Operaciones básicas con imágenes](<1.- Procesamiento de lenguaje/5.- Opencv y matplotlib.ipynb>) | Canales de color, escala de grises, redimensionado, desplazamiento y rotación | — | OpenCV, Matplotlib |
+| [1.6 Clasificación de vinos, BERT y GPT-2](<1.- Procesamiento de lenguaje/6.- Red neuronal Bert y GPT.ipynb>) | Clasifica vinos con Naive Bayes y un árbol de decisión, y prueba BERT y GPT-2 en español | — | scikit-learn, Transformers, Plotly |
+| [1.7 Etiquetado gramatical con HMM](<1.- Procesamiento de lenguaje/7.- Hidden Markov Model Tagger.ipynb>) | Asigna la categoría gramatical a cada palabra con un modelo oculto de Markov | — | NLTK, pandas, Plotly |
+| [1.8 Generación de flores con Pix2Pix](<1.- Procesamiento de lenguaje/8.- Arquitectura Pix2Pix.ipynb>) | Red generativa (GAN) que crea versiones más nítidas de fotos de flores | — | TensorFlow |
+| [1.9 Polaridad de tweets y nube de palabras](<1.- Procesamiento de lenguaje/9.- palabras en imagenes.ipynb>) | Clasifica tweets en español por polaridad y dibuja una nube con sus palabras | 61,3 % con SVM | NLTK, scikit-learn, wordcloud |
+
+### 2. Aprendizaje automático
+
+Bases matemáticas, clasificación y agrupamiento.
+
+| Notebook | Qué hace | Resultado | Librerías |
+|:--|:--|:--|:--|
+| [2.1 Ecuaciones lineales](<2.- Aprendizaje automatico/01.- Ecuaciones_lineales.ipynb>) | Resuelve sistemas con NumPy, Cramer, Jacobi, Gauss-Seidel y eliminación de Gauss | — | NumPy |
+| [2.2 Vectores](<2.- Aprendizaje automatico/02.- Vectores .ipynb>) | Producto punto, longitud, ángulo y proyecciones en 2D y 3D | — | NumPy, Matplotlib |
+| [2.3 Derivadas](<2.- Aprendizaje automatico/03.- Derivadas.ipynb>) | Primeras y segundas derivadas, también parciales | — | SymPy, pandas, Matplotlib |
+| [2.4 Propagación inversa](<2.- Aprendizaje automatico/04.- propagación_inversa.ipynb>) | Red neuronal programada desde cero para clasificar Iris | 92 % | NumPy, scikit-learn |
+| [2.5 Descenso del gradiente](<2.- Aprendizaje automatico/05.- Visualizacion_de_funciones.ipynb>) | Busca y dibuja el mínimo de una función de dos variables | mínimo en 4 pasos | NumPy, SymPy, Matplotlib |
+| [2.6 Reducción de dimensión con LDA](<2.- Aprendizaje automatico/06.- Conjunto_Datos.ipynb>) | Reduce los datos de vinos a dos variables y dibuja los grupos | — | scikit-learn, Plotly, Matplotlib |
+| [2.7 Supervivencia en el Titanic](<2.- Aprendizaje automatico/07.- Matriz_confusion.ipynb>) | Predice la supervivencia a partir de la edad y muestra la matriz de confusión | 72 % | scikit-learn, seaborn, pydotplus |
+| [2.8 XGBoost y Naive Bayes](<2.- Aprendizaje automatico/08.- Matriz_corrosiva.ipynb>) | Clasifica la calidad de vinos con XGBoost y las flores Iris con Naive Bayes | 90 % en Iris | XGBoost, scikit-learn, seaborn |
+| [2.9 Programación genética](<2.- Aprendizaje automatico/09.- Programacion genetica.ipynb>) | Resuelve el problema de la mochila con un algoritmo genético | valor de 3950 $ | NumPy |
+| [2.10 Agrupamiento de Iris](<2.- Aprendizaje automatico/10.- Clasificacion y agrupacion.ipynb>) | Agrupa las flores con k-means y con agrupamiento jerárquico | — | scikit-learn, SciPy |
+| [2.11 Separación de audio](<2.- Aprendizaje automatico/11.- Classificacion y agrupamiento de audio(pend).ipynb>) | Separa tres grabaciones en componentes independientes con FastICA *(en progreso)* | — | librosa, scikit-learn |
+| [2.12 Reducción de peso de imágenes](<2.- Aprendizaje automatico/12.- reductor_de_imagenes.ipynb>) | Comprime una imagen con descomposición SVD y muestra una alternativa más simple con Pillow | — | NumPy, imageio, Pillow |
+| [2.13 Ruta óptima](<2.- Aprendizaje automatico/13.- Ruta optima.ipynb>) | Genera 10 000 productos de almacén y los agrupa, como primer paso para planificar rutas | — | scikit-learn, SciPy, pandas |
+
+### 3. Aprendizaje profundo
+
+Redes neuronales, desde una sola neurona hasta un MLP.
+
+| Notebook | Qué hace | Resultado | Librerías |
+|:--|:--|:--|:--|
+| [3.1 Neurona de McCulloch-Pitts](<3.- Aprendizaje profundo/1.- McCulloch-Pitts .Ipynb>) | Comprueba si unos pesos y un umbral reproducen la puerta lógica AND | — | NumPy |
+| [3.2 Neurona simple](<3.- Aprendizaje profundo/2.- modelo de neurona simple.Ipynb>) | Compara las activaciones sigmoide y ReLU con Iris | — | NumPy, scikit-learn |
+| [3.4 Perceptrón multicapa (MLP)](<3.- Aprendizaje profundo/4.- MLP.ipynb>) | Reconoce dígitos escritos a mano de MNIST | 97,55 % | scikit-learn |
+| [3.6 Arquitectura de una red neuronal](<3.- Aprendizaje profundo/6.- Arquitectura redes neuronales.ipynb>) | Red con una capa oculta y sigmoide, programada desde cero | — | NumPy |
+
+### 4. Inteligencia artificial
+
+Proyectos con modelos ya entrenados y servicios en la nube.
+
+| Notebook | Qué hace | Resultado | Librerías |
+|:--|:--|:--|:--|
+| [4.1 Clasificador de prendas](<4.- Inteligencia artificial/1.- Detector de objetos.ipynb>) | Reconoce 21 tipos de prenda y color a partir de MobileNetV2 | 85,6 % | TensorFlow, TensorFlow Hub, OpenCV |
+| [4.2 Predicción de salarios con IBM Watson](<4.- Inteligencia artificial/2.- Ibm watson pipeline.ipynb>) | Recupera un experimento de AutoAI, compara sus modelos y publica el mejor | — | ibm-watson-machine-learning |
+
+Los porcentajes son aciertos en datos que el modelo no vio al entrenar.
+
+### Pendientes
+
+- 2.11 Terminar la separación de audio.
+- 2.13 Calcular la ruta más corta.
+- 3.3 Modelo estocástico y Adam.
+- 3.5 Dropout.

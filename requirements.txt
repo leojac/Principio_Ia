@@ -1,0 +1,44 @@
+# Python 3.11
+# Entorno
+jupyterlab
+ipykernel
+ipython<9            # 2.11 usa IPython.core.display.display, que ya no existe en la 9
+python-dotenv
+
+# Base
+numpy<2              # lo exige tensorflow 2.15
+pandas<2.2           # lo exige ibm-watson-machine-learning
+scipy
+sympy
+matplotlib
+seaborn
+plotly
+nbformat             # para que plotly se vea en los notebooks
+
+# Aprendizaje automatico
+scikit-learn
+xgboost
+pydotplus            # necesita ademas el programa Graphviz
+minisom
+librosa
+
+# Imagenes
+opencv-python<4.12   # las siguientes piden numpy 2
+pillow
+imageio
+requests
+
+# Lenguaje
+nltk
+wordcloud
+transformers<5
+torch
+
+# Aprendizaje profundo
+tensorflow==2.15.1   # ultima con Keras 2, que es la que usan los notebooks
+tensorflow-hub
+setuptools<81        # tensorflow-hub importa pkg_resources
+
+# IBM Watson (4.2)
+ibm-watson-machine-learning
+graphviz
