@@ -18,6 +18,13 @@ Si no aparece la 3.11, instálala. No hace falta quitar las otras versiones:
 winget install -e --id Python.Python.3.11
 ```
 
+[Graphviz](https://graphviz.org/download/) instalado en el sistema (para dibujar árboles con `pydotplus`):
+
+  ```powershell
+  winget install Graphviz.Graphviz
+  ```
+  Después reinicia VS Code y comprueba con `dot -V`.
+
 Si no tienes `winget`, descárgala de [python.org](https://www.python.org/downloads/release/python-3119/). Al terminar, **cierra la terminal y abre una nueva** para que la detecte.
 
 ### 2. Crea el entorno y ábrelo
