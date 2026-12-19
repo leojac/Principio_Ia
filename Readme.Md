@@ -92,18 +92,32 @@ El archivo `.env` está en `.gitignore`: no lo subas nunca.
 
 - **Datos de NLTK:** se descargan aparte con `python -m nltk.downloader popular brown movie_reviews reuters treebank`.
 - **Archivos de datos:** todo lo que leen los notebooks está en `recursos`. Los archivos de datos y audio están vacíos: reemplázalos por los reales.
-
-  ```
-  recursos/
-  ├── Img/                     imágenes (1.2, 1.3, 1.4, 1.5, 1.9, 2.12)
-  ├── Datos/                   train.txt (1.9), forestfires.csv (2.3), wine.csv (2.6),
-  │                            Titanic.csv (2.7, se descarga solo), winequality-red.csv (2.8)
-  ├── Audios/                  Prueba_1.wav, Prueba_2.wav, Prueba_3.wav (2.11)
-  ├── Aprendizaje_Profundo/    InputFlores, TargetFlores y checkpoints (1.8)
-  └── Datasets/prendas/        una carpeta por prenda: black_dress, blue_dress... (4.1)
-  ```
 - **Cámara web:** la primera parte de 1.4 toma fotos con la cámara del equipo.
 - **Graphviz:** 2.7 necesita el programa además de la librería: `winget install Graphviz.Graphviz`.
+
+## Estructura de `recursos`
+
+La carpeta `recursos` contiene los archivos que usan los notebooks. Algunas carpetas **no se incluyen en el repositorio** por su tamaño, así que hay que crearlas manualmente para poder ejecutar los proyectos que dependen de ellas.
+
+recursos/
+├── Aprendizaje_Profundo/   ⚠️ no incluida (pesada)
+│   ├── InputFlores/        imágenes de entrada (flores borrosas)
+│   ├── TargetFlores/       imágenes objetivo (mismas flores, nítidas)
+│   ├── checkpoints/        pesos guardados durante el entrenamiento
+│   └── outputFlores/       imágenes generadas por el modelo
+├── Audios/                 audios usados en los ejemplos
+├── Datasets/               ⚠️ no incluida (pesada)
+│   └── prendas/            una carpeta por clase (20 en total)
+│       ├── black_dress/
+│       ├── blue_shoes/
+│       └── ...             (imágenes .jpg/.png directamente dentro)
+├── Datos/                  datos de apoyo
+└── Img/                    imágenes de apoyo
+
+### Cómo recrear las carpetas que faltan
+
+- **`Datasets/prendas`:** crear una carpeta por clase con el nombre `color_prenda` (`black_dress`, `blue_pants`, `white_shoes`, etc.) y colocar dentro sus imágenes, sin subcarpetas y con nombres cortos. El nombre de la carpeta es la etiqueta de la clase.
+- **`Aprendizaje_Profundo`:** las carpetas `InputFlores` y `TargetFlores` deben tener la misma cantidad de imágenes `.jpg` con los mismos nombres de archivo (mínimo 400 pares). El notebook de Pix2Pix incluye una celda que las genera automáticamente a partir de un dataset público de flores. `checkpoints` y `outputFlores` se crean solas al ejecutarla.
 
 ## Contenido
 

@@ -2,6 +2,22 @@
 .venv*/
 .env
 
-# Python / Jupyter
-__pycache__/
+# Dataset de imágenes (miles de archivos)
+recursos/Datasets/
+recursos/Aprendizaje_Profundo/
+
+# Checkpoints de Jupyter
 .ipynb_checkpoints/
+
+# Caché de Python
+__pycache__/
+*.pyc
+
+# Modelos entrenados (suelen pesar mucho)
+*.h5
+*.keras
+saved_model/
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
